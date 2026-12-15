@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="laporan_buku" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20">
+	<style name="Zebra" mode="Opaque" backcolor="#FFFFFF">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}.intValue() % 2 == 0]]></conditionExpression>
+			<style backcolor="#EAF0F8"/>
+		</conditionalStyle>
+	</style>
+	<queryString>
+		<![CDATA[SELECT kode_buku, judul_buku, pengarang, penerbit, kondisi, tgl_masuk, kategori, status, keterangan FROM tb_buku ORDER BY kode_buku]]>
+	</queryString>
+	<field name="kode_buku" class="java.lang.String"/>
+	<field name="judul_buku" class="java.lang.String"/>
+	<field name="pengarang" class="java.lang.String"/>
+	<field name="penerbit" class="java.lang.String"/>
+	<field name="kondisi" class="java.lang.String"/>
+	<field name="tgl_masuk" class="java.sql.Date"/>
+	<field name="kategori" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<field name="keterangan" class="java.lang.String"/>
+	<title>
+		<band height="80">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="802" height="36" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LAPORAN DATA KOLEKSI BUKU PERPUSTAKAAN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="36" width="802" height="4" backcolor="#C9A227"/>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="46" width="400" height="18" forecolor="#1E3A5F"/>
+				<textElement verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Mata Kuliah : Pemrograman Berorientasi Obyek (Java II) - UAS]]></text>
+			</staticText>
+			<textField pattern="dd MMMM yyyy">
+				<reportElement x="602" y="46" width="200" height="18" forecolor="#1E3A5F"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<columnHeader>
+		<band height="24">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="60" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Kode]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="60" y="0" width="170" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Judul Buku]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="230" y="0" width="120" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Pengarang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="350" y="0" width="100" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Penerbit]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="450" y="0" width="55" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Kondisi]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="505" y="0" width="70" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Tgl Masuk]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="575" y="0" width="85" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Kategori]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="660" y="0" width="60" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="720" y="0" width="82" height="24" forecolor="#FFFFFF" backcolor="#1E3A5F"/>
+				<box><pen lineWidth="0.5" lineColor="#FFFFFF"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<text><![CDATA[Keterangan]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="22">
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="0" y="0" width="60" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{kode_buku}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="60" y="0" width="170" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{judul_buku}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="230" y="0" width="120" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{pengarang}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="350" y="0" width="100" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{penerbit}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="450" y="0" width="55" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{kondisi}]]></textFieldExpression>
+			</textField>
+			<textField pattern="yyyy-MM-dd" isBlankWhenNull="true">
+				<reportElement style="Zebra" x="505" y="0" width="70" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{tgl_masuk}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="575" y="0" width="85" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{kategori}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="660" y="0" width="60" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Zebra" x="720" y="0" width="82" height="22"/>
+				<box leftPadding="3"><pen lineWidth="0.5" lineColor="#9FB1C7"/></box>
+				<textElement verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="22">
+			<textField>
+				<reportElement x="602" y="2" width="200" height="18" forecolor="#1E3A5F"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"><font size="9"/></textElement>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="30">
+			<textField>
+				<reportElement x="0" y="6" width="400" height="20" forecolor="#1E3A5F"/>
+				<textElement verticalAlignment="Middle"><font size="10" isBold="true"/></textElement>
+				<textFieldExpression><![CDATA["Total koleksi buku: " + $V{REPORT_COUNT} + " judul"]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
